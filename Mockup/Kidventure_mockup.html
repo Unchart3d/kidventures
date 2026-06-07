@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidventure — App Mockup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --purple: #534AB7;
+            --purple-light: #EEEDFE;
+            --purple-mid: #AFA9EC;
+            --purple-dark: #3C3489;
+            --teal-light: #E1F5EE;
+            --teal: #0F6E56;
+            --amber-light: #FAEEDA;
+            --amber: #854F0B;
+            --coral-light: #FAECE7;
+            --coral: #993C1D;
+            --green-light: #EAF3DE;
+            --green: #3B6D11;
+            --blue-light: #E6F1FB;
+            --blue: #185FA5;
+            --pink-light: #FBEAF0;
+            --pink: #993556;
+            --bg: #f5f4f0;
+            --surface: #ffffff;
+            --border: rgba(0, 0, 0, 0.1);
+            --text: #1a1a1a;
+            --text-muted: #6b6b6b;
+            --text-hint: #9a9a9a;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        /* Page header */
+        .page-header {
+            text-align: center;
+            padding: 48px 24px 32px;
+        }
+
+        .page-header h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 36px;
+            font-weight: 400;
+            color: var(--purple-dark);
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Nav tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 24px 32px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-tab i {
+            font-size: 15px;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--purple-mid);
+            color: var(--purple);
+        }
+
+        .nav-tab.active {
+            background: var(--purple);
+            color: #fff;
+            border-color: var(--purple);
+        }
+
+        /* Screens grid */
+        .screens-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 32px;
+            padding: 0 24px 64px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Single screen wrapper */
+        .screen-wrap {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .screen-wrap.visible {
+            display: flex;
+        }
+
+        .screen-wrap.always {
+            display: flex;
+        }
+
+        .screen-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* Phone frame */
+        .phone {
+            width: 320px;
+            background: var(--bg);
+            border-radius: 36px;
+            border: 8px solid #1a1a1a;
+            overflow: hidden;
+            box-shadow: 0 2px 0 #000, inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .phone-notch {
+            background: #1a1a1a;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0 0 16px 16px;
+            margin: 0 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .phone-notch::after {
+            content: '';
+            width: 60px;
+            height: 10px;
+            background: #000;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .phone-screen {
+            background: var(--surface);
+            overflow: hidden;
+        }
+
+        /* Status bar */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 14px 2px;
+            background: var(--surface);
+        }
+
+        .status-time {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .status-icons i {
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        /* Bottom nav */
+        .bnav {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 10px;
+        }
+
+        .ni {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            color: var(--text-hint);
+            font-size: 9px;
+            cursor: pointer;
+        }
+
+        .ni.on {
+            color: var(--purple);
+        }
+
+        .ni i {
+            font-size: 19px;
+        }
+
+        /* Header */
+        .hdr {
+            background: var(--surface);
+            padding: 14px 14px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hdr-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 20px;
+            color: var(--purple-dark);
+        }
+
+        .loc-pill {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 11px;
+            color: var(--purple);
+            background: var(--purple-light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .loc-pill i {
+            font-size: 12px;
+        }
+
+        /* Date pills */
+        .date-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+
+        .date-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dpill {
+            flex-shrink: 0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .dpill.on {
+            background: var(--purple);
+            color: #fff;
+            border-color: var(--purple);
+        }
+
+        /* Category chips */
+        .cat-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 10px 14px 0;
+        }
+
+        .cat-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .chip i {
+            font-size: 13px;
+        }
+
+        .chip.on {
+            background: var(--purple-light);
+            color: var(--purple-dark);
+            border-color: var(--purple-mid);
+        }
+
+        /* Section */
+        .sec {
+            padding: 12px 14px 0;
+        }
+
+        .sec-hdr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .sec-title {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .see-all {
+            font-size: 11px;
+            color: var(--purple);
+            cursor: pointer;
+        }
+
+        /* Event cards */
+        .cards-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+        }
+
+        .cards-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ecard {
+            flex-shrink: 0;
+            width: 140px;
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .cimg {
+            width: 100%;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cimg.pu {
+            background: var(--purple-light);
+        }
+
+        .cimg.te {
+            background: var(--teal-light);
+        }
+
+        .cimg.am {
+            background: var(--amber-light);
+        }
+
+        .cimg.co {
+            background: var(--coral-light);
+        }
+
+        .cbody {
+            padding: 7px 9px 9px;
+        }
+
+        .ctag {
+            font-size: 9px;
+            color: var(--purple);
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            margin-bottom: 2px;
+        }
+
+        .ctitle {
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-bottom: 3px;
+        }
+
+        .cmeta {
+            font-size: 10px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .cmeta i {
+            font-size: 11px;
+        }
+
+        /* Place list */
+        .plist {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-bottom: 10px;
+        }
+
+        .prow {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            padding: 9px 11px;
+            cursor: pointer;
+        }
+
+        .picon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .picon.gr {
+            background: var(--green-light);
+        }
+
+        .picon.bl {
+            background: var(--blue-light);
+        }
+
+        .picon.pi {
+            background: var(--pink-light);
+        }
+
+        .picon.pu {
+            background: var(--purple-light);
+        }
+
+        .pinfo {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pname {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .psub {
+            font-size: 10px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-top: 1px;
+        }
+
+        .psub i {
+            font-size: 11px;
+        }
+
+        .pdist {
+            font-size: 10px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* Movies */
+        .mrow {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 12px;
+        }
+
+        .mrow::-webkit-scrollbar {
+            display: none;
+        }
+
+        .mc {
+            flex-shrink: 0;
+            width: 82px;
+            cursor: pointer;
+        }
+
+        .mp {
+            width: 82px;
+            height: 112px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+
+        .mp.p1 {
+            background: var(--purple-light);
+        }
+
+        .mp.p2 {
+            background: var(--teal-light);
+        }
+
+        .mp.p3 {
+            background: var(--amber-light);
+        }
+
+        .mt {
+            font-size: 10px;
+            font-weight: 500;
+            margin-top: 5px;
+            line-height: 1.3;
+        }
+
+        .mr-row {
+            font-size: 9px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .mr-row i {
+            font-size: 10px;
+            color: #BA7517;
+        }
+
+        /* Search screen */
+        .search-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f5f4f0;
+            border-radius: var(--radius-md);
+            padding: 9px 12px;
+            margin: 12px 14px 10px;
+            border: 1px solid var(--border);
+        }
+
+        .search-input-wrap i {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .search-input-wrap span {
+            font-size: 12px;
+            color: var(--text-hint);
+        }
+
+        .filter-section {
+            padding: 0 14px 0;
+        }
+
+        .filter-label {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+            margin-bottom: 5px;
+            margin-top: 10px;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .fchip {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .fchip.on {
+            background: var(--purple-light);
+            color: var(--purple-dark);
+            border-color: var(--purple-mid);
+        }
+
+        .result-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 10px 14px 12px;
+        }
+
+        .rcard {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            padding: 9px 11px;
+            display: flex;
+            gap: 9px;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .rthumb {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .rthumb.pu {
+            background: var(--purple-light);
+        }
+
+        .rthumb.te {
+            background: var(--teal-light);
+        }
+
+        .rthumb.am {
+            background: var(--amber-light);
+        }
+
+        .rinfo {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .rtitle {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .rsub {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .rbadge {
+            font-size: 9px;
+            padding: 2px 7px;
+            border-radius: 10px;
+            background: var(--purple-light);
+            color: var(--purple-dark);
+            font-weight: 500;
+            margin-top: 3px;
+            display: inline-block;
+        }
+
+        /* Map screen */
+        .map-placeholder {
+            background: #e8edf0;
+            height: 230px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .map-placeholder i {
+            font-size: 32px;
+            color: #a0aab4;
+        }
+
+        .map-placeholder span {
+            font-size: 11px;
+            color: #7a8590;
+        }
+
+        .map-pin {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            border: 2px solid #fff;
+        }
+
+        .map-pin.pu {
+            background: var(--purple);
+            color: #fff;
+            top: 60px;
+            left: 90px;
+        }
+
+        .map-pin.gr {
+            background: #3B6D11;
+            color: #fff;
+            top: 100px;
+            left: 160px;
+        }
+
+        .map-pin.bl {
+            background: var(--blue);
+            color: #fff;
+            top: 140px;
+            left: 110px;
+        }
+
+        .map-pin.am {
+            background: #BA7517;
+            color: #fff;
+            top: 80px;
+            left: 210px;
+        }
+
+        /* Saved screen */
+        .saved-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .stab {
+            flex: 1;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .stab.on {
+            color: var(--purple);
+            border-bottom: 2px solid var(--purple);
+            font-weight: 500;
+        }
+
+        .saved-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding: 12px 14px;
+        }
+
+        .scard {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .sthumb {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sthumb.pu {
+            background: var(--purple-light);
+        }
+
+        .sthumb.te {
+            background: var(--teal-light);
+        }
+
+        .sthumb.co {
+            background: var(--coral-light);
+        }
+
+        .stitle {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .ssub {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .sheart {
+            margin-left: auto;
+            color: #D4537E;
+        }
+
+        .sheart i {
+            font-size: 17px;
+        }
+
+        /* Settings screen */
+        .settings-hdr {
+            background: var(--surface);
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 20px;
+            color: var(--purple-dark);
+        }
+
+        .avatar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--purple-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--purple-dark);
+            flex-shrink: 0;
+        }
+
+        .av-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .av-email {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .av-edit {
+            font-size: 11px;
+            color: var(--purple);
+            margin-top: 3px;
+            cursor: pointer;
+        }
+
+        .settings-group {
+            margin: 12px 14px 0;
+        }
+
+        .sg-label {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .srow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface);
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .srow-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .srow-left i {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        .srow-text {
+            font-size: 12px;
+        }
+
+        .srow-val {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .srow-val i {
+            font-size: 13px;
+        }
+
+        .srow-danger .srow-text {
+            color: #A32D2D;
+        }
+
+        .loc-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .lcard {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            cursor: pointer;
+        }
+
+        .lcard.active {
+            border-color: var(--purple);
+            background: var(--purple-light);
+        }
+
+        .lcard-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background: #f0effe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .lcard.active .lcard-icon {
+            background: #CECBF6;
+        }
+
+        .lcard-name {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .lcard.active .lcard-name {
+            color: var(--purple-dark);
+        }
+
+        .lcard-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .lcard.active .lcard-sub {
+            color: var(--purple);
+        }
+
+        .lcheck i {
+            font-size: 17px;
+            color: var(--purple);
+        }
+
+        .add-loc {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 12px;
+            margin-top: 5px;
+            border-radius: var(--radius-sm);
+            border: 1.5px dashed var(--purple-mid);
+            color: var(--purple);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .add-loc i {
+            font-size: 15px;
+        }
+
+        /* "All screens" layout */
+        .all-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .all-grid .screen-wrap {
+            display: flex !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .phone {
+                width: 290px;
+            }
+
+            .screens-grid {
+                gap: 20px;
+                padding: 0 12px 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-header">
+        <h1>Kidventure</h1>
+        <p>App mockup — all screens</p>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showScreen('all')"><i class="ti ti-layout-grid"></i> All
+            screens</button>
+        <button class="nav-tab" onclick="showScreen('home')"><i class="ti ti-home"></i> Home</button>
+        <button class="nav-tab" onclick="showScreen('search')"><i class="ti ti-search"></i> Search</button>
+        <button class="nav-tab" onclick="showScreen('map')"><i class="ti ti-map"></i> Map</button>
+        <button class="nav-tab" onclick="showScreen('saved')"><i class="ti ti-bookmark"></i> Saved</button>
+        <button class="nav-tab" onclick="showScreen('settings')"><i class="ti ti-settings"></i> Settings</button>
+    </div>
+
+    <div class="screens-grid" id="screens-grid">
+
+        <!-- HOME -->
+        <div class="screen-wrap always" data-screen="home">
+            <div class="screen-label">Home</div>
+            <div class="phone">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="status-bar"><span class="status-time">9:41</span>
+                        <div class="status-icons"><i class="ti ti-wifi"></i><i class="ti ti-battery"></i></div>
+                    </div>
+                    <div class="hdr">
+                        <div class="hdr-top">
+                            <div class="logo">Kidventure</div>
+                            <div class="loc-pill"><i class="ti ti-map-pin"></i> Waukee, IA</div>
+                        </div>
+                        <div class="date-row">
+                            <div class="dpill on">Today</div>
+                            <div class="dpill">Tomorrow</div>
+                            <div class="dpill">Sat Jun 7</div>
+                            <div class="dpill">Sun Jun 8</div>
+                            <div class="dpill">Pick date</div>
+                        </div>
+                    </div>
+                    <div class="cat-row">
+                        <div class="chip on"><i class="ti ti-layout-grid"></i> All</div>
+                        <div class="chip"><i class="ti ti-trees"></i> Outdoors</div>
+                        <div class="chip"><i class="ti ti-music"></i> Events</div>
+                        <div class="chip"><i class="ti ti-movie"></i> Movies</div>
+                        <div class="chip"><i class="ti ti-building"></i> Indoor</div>
+                    </div>
+                    <div class="sec">
+                        <div class="sec-hdr">
+                            <div class="sec-title">Happening today</div>
+                            <div class="see-all">See all</div>
+                        </div>
+                        <div class="cards-row">
+                            <div class="ecard">
+                                <div class="cimg pu"><i class="ti ti-music" style="font-size:26px;color:#534AB7"></i>
+                                </div>
+                                <div class="cbody">
+                                    <div class="ctag">Concert</div>
+                                    <div class="ctitle">Kids Summer Jam</div>
+                                    <div class="cmeta"><i class="ti ti-clock"></i> 2:00 PM · Free</div>
+                                </div>
+                            </div>
+                            <div class="ecard">
+                                <div class="cimg te"><i class="ti ti-brush" style="font-size:26px;color:#0F6E56"></i>
+                                </div>
+                                <div class="cbody">
+                                    <div class="ctag">Workshop</div>
+                                    <div class="ctitle">Family Art Day</div>
+                                    <div class="cmeta"><i class="ti ti-clock"></i> 10:00 AM · $5</div>
+                                </div>
+                            </div>
+                            <div class="ecard">
+                                <div class="cimg am"><i class="ti ti-masks-theater"
+                                        style="font-size:26px;color:#854F0B"></i></div>
+                                <div class="cbody">
+                                    <div class="ctag">Theater</div>
+                                    <div class="ctitle">Storytime Show</div>
+                                    <div class="cmeta"><i class="ti ti-clock"></i> 4:30 PM · Free</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sec" style="margin-top:10px">
+                        <div class="sec-hdr">
+                            <div class="sec-title">Places nearby</div>
+                            <div class="see-all">See all</div>
+                        </div>
+                        <div class="plist">
+                            <div class="prow">
+                                <div class="picon gr"><i class="ti ti-trees" style="color:#3B6D11"></i></div>
+                                <div class="pinfo">
+                                    <div class="pname">Centennial Park</div>
+                                    <div class="psub"><i class="ti ti-swings"></i> Playground · Splash pad</div>
+                                </div>
+                                <div class="pdist">0.4 mi</div>
+                            </div>
+                            <div class="prow">
+                                <div class="picon bl"><i class="ti ti-book" style="color:#185FA5"></i></div>
+                                <div class="pinfo">
+                                    <div class="pname">Waukee Public Library</div>
+                                    <div class="psub"><i class="ti ti-clock"></i> Open until 8 PM</div>
+                                </div>
+                                <div class="pdist">1.1 mi</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sec">
+                        <div class="sec-hdr">
+                            <div class="sec-title">Family movies</div>
+                            <div class="see-all">See all</div>
+                        </div>
+                        <div class="mrow">
+                            <div class="mc">
+                                <div class="mp p1"><i class="ti ti-rocket" style="color:#534AB7;font-size:26px"></i>
+                                </div>
+                                <div class="mt">Star Pals 2</div>
+                                <div class="mr-row"><i class="ti ti-star"></i> 8.2 · PG</div>
+                            </div>
+                            <div class="mc">
+                                <div class="mp p2"><i class="ti ti-dog" style="color:#0F6E56;font-size:26px"></i></div>
+                                <div class="mt">The Great Dog Race</div>
+                                <div class="mr-row"><i class="ti ti-star"></i> 7.8 · G</div>
+                            </div>
+                            <div class="mc">
+                                <div class="mp p3"><i class="ti ti-wand" style="color:#854F0B;font-size:26px"></i></div>
+                                <div class="mt">Magic Kingdom Jr.</div>
+                                <div class="mr-row"><i class="ti ti-star"></i> 7.5 · PG</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bnav">
+                        <div class="ni on"><i class="ti ti-home"></i> Home</div>
+                        <div class="ni"><i class="ti ti-search"></i> Search</div>
+                        <div class="ni"><i class="ti ti-map"></i> Map</div>
+                        <div class="ni"><i class="ti ti-bookmark"></i> Saved</div>
+                        <div class="ni"><i class="ti ti-settings"></i> Settings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="screen-wrap always" data-screen="search">
+            <div class="screen-label">Search &amp; filter</div>
+            <div class="phone">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="status-bar"><span class="status-time">9:41</span>
+                        <div class="status-icons"><i class="ti ti-wifi"></i><i class="ti ti-battery"></i></div>
+                    </div>
+                    <div class="hdr">
+                        <div class="hdr-top">
+                            <div class="logo">Search</div>
+                        </div>
+                    </div>
+                    <div class="search-input-wrap"><i class="ti ti-search"></i><span>Parks, events, movies…</span></div>
+                    <div class="filter-section">
+                        <div class="filter-label">Category</div>
+                        <div class="filter-chips">
+                            <div class="fchip on">All</div>
+                            <div class="fchip">Outdoors</div>
+                            <div class="fchip">Events</div>
+                            <div class="fchip">Movies</div>
+                            <div class="fchip">Indoor</div>
+                        </div>
+                        <div class="filter-label">Age range</div>
+                        <div class="filter-chips">
+                            <div class="fchip on">All ages</div>
+                            <div class="fchip">0–2</div>
+                            <div class="fchip">3–5</div>
+                            <div class="fchip">6–10</div>
+                            <div class="fchip">11+</div>
+                        </div>
+                        <div class="filter-label">Price</div>
+                        <div class="filter-chips">
+                            <div class="fchip on">Any</div>
+                            <div class="fchip">Free only</div>
+                            <div class="fchip">Under $10</div>
+                            <div class="fchip">Under $25</div>
+                        </div>
+                        <div class="filter-label">Distance</div>
+                        <div class="filter-chips">
+                            <div class="fchip on">5 mi</div>
+                            <div class="fchip">10 mi</div>
+                            <div class="fchip">25 mi</div>
+                            <div class="fchip">Any</div>
+                        </div>
+                    </div>
+                    <div style="padding:8px 14px 4px;display:flex;justify-content:space-between;align-items:center">
+                        <div class="sec-title">Results</div>
+                        <div class="see-all">14 found</div>
+                    </div>
+                    <div class="result-list">
+                        <div class="rcard">
+                            <div class="rthumb pu"><i class="ti ti-music" style="color:#534AB7;font-size:18px"></i>
+                            </div>
+                            <div class="rinfo">
+                                <div class="rtitle">Kids Summer Jam</div>
+                                <div class="rsub">Today · 2:00 PM · 0.8 mi</div>
+                                <div class="rbadge">Free</div>
+                            </div>
+                        </div>
+                        <div class="rcard">
+                            <div class="rthumb te"><i class="ti ti-trees" style="color:#0F6E56;font-size:18px"></i>
+                            </div>
+                            <div class="rinfo">
+                                <div class="rtitle">Centennial Park</div>
+                                <div class="rsub">Always open · 0.4 mi</div>
+                                <div class="rbadge">Playground</div>
+                            </div>
+                        </div>
+                        <div class="rcard">
+                            <div class="rthumb am"><i class="ti ti-masks-theater"
+                                    style="color:#854F0B;font-size:18px"></i></div>
+                            <div class="rinfo">
+                                <div class="rtitle">Storytime Show</div>
+                                <div class="rsub">Today · 4:30 PM · 1.2 mi</div>
+                                <div class="rbadge">Free</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bnav">
+                        <div class="ni"><i class="ti ti-home"></i> Home</div>
+                        <div class="ni on"><i class="ti ti-search"></i> Search</div>
+                        <div class="ni"><i class="ti ti-map"></i> Map</div>
+                        <div class="ni"><i class="ti ti-bookmark"></i> Saved</div>
+                        <div class="ni"><i class="ti ti-settings"></i> Settings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAP -->
+        <div class="screen-wrap always" data-screen="map">
+            <div class="screen-label">Map</div>
+            <div class="phone">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="status-bar"><span class="status-time">9:41</span>
+                        <div class="status-icons"><i class="ti ti-wifi"></i><i class="ti ti-battery"></i></div>
+                    </div>
+                    <div class="hdr">
+                        <div class="hdr-top">
+                            <div class="logo">Nearby</div>
+                            <div class="loc-pill"><i class="ti ti-map-pin"></i> Waukee, IA</div>
+                        </div>
+                    </div>
+                    <div class="map-placeholder">
+                        <div class="map-pin pu"><i class="ti ti-music"></i></div>
+                        <div class="map-pin gr"><i class="ti ti-trees"></i></div>
+                        <div class="map-pin bl"><i class="ti ti-book"></i></div>
+                        <div class="map-pin am"><i class="ti ti-movie"></i></div>
+                        <i class="ti ti-map-2" style="font-size:28px;color:#b0bec5"></i>
+                        <span>Interactive map</span>
+                    </div>
+                    <div class="cat-row" style="padding:10px 14px 0">
+                        <div class="chip on"><i class="ti ti-layout-grid"></i> All</div>
+                        <div class="chip"><i class="ti ti-trees"></i> Parks</div>
+                        <div class="chip"><i class="ti ti-music"></i> Events</div>
+                        <div class="chip"><i class="ti ti-movie"></i> Movies</div>
+                    </div>
+                    <div style="padding:10px 14px 0;display:flex;flex-direction:column;gap:6px;padding-bottom:10px">
+                        <div class="prow">
+                            <div class="picon gr"><i class="ti ti-trees" style="color:#3B6D11"></i></div>
+                            <div class="pinfo">
+                                <div class="pname">Centennial Park</div>
+                                <div class="psub"><i class="ti ti-map-pin"></i> 0.4 mi away</div>
+                            </div><i class="ti ti-chevron-right" style="font-size:15px;color:var(--text-hint)"></i>
+                        </div>
+                        <div class="prow">
+                            <div class="picon pu"><i class="ti ti-music" style="color:#534AB7"></i></div>
+                            <div class="pinfo">
+                                <div class="pname">Kids Summer Jam</div>
+                                <div class="psub"><i class="ti ti-map-pin"></i> 0.8 mi · Today 2 PM</div>
+                            </div><i class="ti ti-chevron-right" style="font-size:15px;color:var(--text-hint)"></i>
+                        </div>
+                        <div class="prow">
+                            <div class="picon bl"><i class="ti ti-book" style="color:#185FA5"></i></div>
+                            <div class="pinfo">
+                                <div class="pname">Waukee Public Library</div>
+                                <div class="psub"><i class="ti ti-map-pin"></i> 1.1 mi away</div>
+                            </div><i class="ti ti-chevron-right" style="font-size:15px;color:var(--text-hint)"></i>
+                        </div>
+                    </div>
+                    <div class="bnav">
+                        <div class="ni"><i class="ti ti-home"></i> Home</div>
+                        <div class="ni"><i class="ti ti-search"></i> Search</div>
+                        <div class="ni on"><i class="ti ti-map"></i> Map</div>
+                        <div class="ni"><i class="ti ti-bookmark"></i> Saved</div>
+                        <div class="ni"><i class="ti ti-settings"></i> Settings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAVED -->
+        <div class="screen-wrap always" data-screen="saved">
+            <div class="screen-label">Saved</div>
+            <div class="phone">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="status-bar"><span class="status-time">9:41</span>
+                        <div class="status-icons"><i class="ti ti-wifi"></i><i class="ti ti-battery"></i></div>
+                    </div>
+                    <div class="hdr">
+                        <div class="hdr-top">
+                            <div class="logo">Saved</div>
+                        </div>
+                    </div>
+                    <div class="saved-tabs">
+                        <div class="stab on">Events</div>
+                        <div class="stab">Places</div>
+                        <div class="stab">Movies</div>
+                    </div>
+                    <div class="saved-list">
+                        <div class="scard">
+                            <div class="sthumb pu"><i class="ti ti-music" style="color:#534AB7;font-size:18px"></i>
+                            </div>
+                            <div style="flex:1;min-width:0">
+                                <div class="stitle">Kids Summer Jam</div>
+                                <div class="ssub">Today · 2:00 PM · Free</div>
+                            </div>
+                            <div class="sheart"><i class="ti ti-heart"></i></div>
+                        </div>
+                        <div class="scard">
+                            <div class="sthumb te"><i class="ti ti-brush" style="color:#0F6E56;font-size:18px"></i>
+                            </div>
+                            <div style="flex:1;min-width:0">
+                                <div class="stitle">Family Art Day</div>
+                                <div class="ssub">Sat Jun 7 · 10:00 AM · $5</div>
+                            </div>
+                            <div class="sheart"><i class="ti ti-heart"></i></div>
+                        </div>
+                        <div class="scard">
+                            <div class="sthumb co"><i class="ti ti-masks-theater"
+                                    style="color:#993C1D;font-size:18px"></i></div>
+                            <div style="flex:1;min-width:0">
+                                <div class="stitle">Storytime Show</div>
+                                <div class="ssub">Today · 4:30 PM · Free</div>
+                            </div>
+                            <div class="sheart"><i class="ti ti-heart"></i></div>
+                        </div>
+                    </div>
+                    <div class="bnav">
+                        <div class="ni"><i class="ti ti-home"></i> Home</div>
+                        <div class="ni"><i class="ti ti-search"></i> Search</div>
+                        <div class="ni"><i class="ti ti-map"></i> Map</div>
+                        <div class="ni on"><i class="ti ti-bookmark"></i> Saved</div>
+                        <div class="ni"><i class="ti ti-settings"></i> Settings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="screen-wrap always" data-screen="settings">
+            <div class="screen-label">Settings</div>
+            <div class="phone">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="status-bar"><span class="status-time">9:41</span>
+                        <div class="status-icons"><i class="ti ti-wifi"></i><i class="ti ti-battery"></i></div>
+                    </div>
+                    <div class="settings-hdr">
+                        <div class="settings-title">Settings</div>
+                    </div>
+                    <div class="avatar-row">
+                        <div class="avatar">JD</div>
+                        <div>
+                            <div class="av-name">Jane Doe</div>
+                            <div class="av-email">jane@email.com</div>
+                            <div class="av-edit">Edit profile</div>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <div class="sg-label">Location</div>
+                        <div class="loc-cards">
+                            <div class="lcard active">
+                                <div class="lcard-icon"><i class="ti ti-home" style="color:#534AB7;font-size:15px"></i>
+                                </div>
+                                <div style="flex:1">
+                                    <div class="lcard-name">Waukee, IA</div>
+                                    <div class="lcard-sub">Current · Home</div>
+                                </div>
+                                <div class="lcheck"><i class="ti ti-circle-check"></i></div>
+                            </div>
+                            <div class="lcard">
+                                <div class="lcard-icon"><i class="ti ti-map-pin"
+                                        style="color:var(--text-muted);font-size:15px"></i></div>
+                                <div style="flex:1">
+                                    <div class="lcard-name">Des Moines, IA</div>
+                                    <div class="lcard-sub">Saved location</div>
+                                </div>
+                            </div>
+                            <div class="lcard">
+                                <div class="lcard-icon"><i class="ti ti-map-pin"
+                                        style="color:var(--text-muted);font-size:15px"></i></div>
+                                <div style="flex:1">
+                                    <div class="lcard-name">Ankeny, IA</div>
+                                    <div class="lcard-sub">Saved location</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="add-loc"><i class="ti ti-plus"></i> Add location</div>
+                    </div>
+                    <div class="settings-group" style="margin-top:14px">
+                        <div class="sg-label">Preferences</div>
+                        <div class="srow">
+                            <div class="srow-left"><i class="ti ti-adjustments-horizontal"></i>
+                                <div class="srow-text">Default distance</div>
+                            </div>
+                            <div class="srow-val">10 mi <i class="ti ti-chevron-right"></i></div>
+                        </div>
+                        <div class="srow">
+                            <div class="srow-left"><i class="ti ti-users"></i>
+                                <div class="srow-text">Kids' ages</div>
+                            </div>
+                            <div class="srow-val">3–8 <i class="ti ti-chevron-right"></i></div>
+                        </div>
+                        <div class="srow">
+                            <div class="srow-left"><i class="ti ti-bell"></i>
+                                <div class="srow-text">Notifications</div>
+                            </div>
+                            <div class="srow-val">On <i class="ti ti-chevron-right"></i></div>
+                        </div>
+                    </div>
+                    <div class="settings-group" style="margin-top:14px">
+                        <div class="sg-label">Account</div>
+                        <div class="srow">
+                            <div class="srow-left"><i class="ti ti-lock"></i>
+                                <div class="srow-text">Change password</div>
+                            </div>
+                            <div class="srow-val"><i class="ti ti-chevron-right"></i></div>
+                        </div>
+                        <div class="srow srow-danger">
+                            <div class="srow-left"><i class="ti ti-logout" style="color:#A32D2D"></i>
+                                <div class="srow-text">Sign out</div>
+                            </div>
+                            <div class="srow-val"><i class="ti ti-chevron-right"></i></div>
+                        </div>
+                    </div>
+                    <div style="height:10px"></div>
+                    <div class="bnav">
+                        <div class="ni"><i class="ti ti-home"></i> Home</div>
+                        <div class="ni"><i class="ti ti-search"></i> Search</div>
+                        <div class="ni"><i class="ti ti-map"></i> Map</div>
+                        <div class="ni"><i class="ti ti-bookmark"></i> Saved</div>
+                        <div class="ni on"><i class="ti ti-settings"></i> Settings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showScreen(name) {
+            const tabs = document.querySelectorAll('.nav-tab');
+            const wraps = document.querySelectorAll('.screen-wrap');
+            const grid = document.getElementById('screens-grid');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            if (name === 'all') {
+                grid.classList.add('all-grid');
+                wraps.forEach(w => w.style.display = 'flex');
+            } else {
+                grid.classList.remove('all-grid');
+                wraps.forEach(w => {
+                    w.style.display = w.dataset.screen === name ? 'flex' : 'none';
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>
