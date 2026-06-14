@@ -10,10 +10,22 @@ import MovieCard from "@/components/MovieCard";
 import { Trees, BookOpen, Waves } from "lucide-react";
 import { useSettings } from "@/hooks/useSettings";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function Home() {
   const { settings, update } = useSettings();
   const router = useRouter();
+  const [movies, setMovies] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch("/api/movies/featured")
+      .then((res) => res.json())
+      .then((data: { movies: any[] }) => {
+        console.log("movies data:", data);
+        setMovies(data.movies ?? []);
+      });
+  }, []);
 
   return (
     <div className="flex flex-col min-h-screen w-full pb-16" style={{ background: "var(--bg)" }}>
@@ -61,15 +73,23 @@ export default function Home() {
       </div>
 
       {/* Movies Section */}
-      <div className="w-full px-4 mt-4">
+      <div className="w-full px-4 mt-4 pb-6">
         <div className="flex justify-between items-center mb-2">
           <span className="text-sm font-medium" style={{ color: "var(--text)" }}>Movies for Kids</span>
-          <span className="text-xs cursor-pointer" style={{ color: "var(--purple-mid)" }}>See all</span>
+          <Link href="/movies" className="text-xs cursor-pointer" style={{ color: "var(--purple-mid)" }}>
+            See all
+          </Link>
         </div>
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3">
-          <MovieCard title="Inside Out 2" rating={8.1} />
-          <MovieCard title="Moana 2" rating={7.4} />
-          <MovieCard title="The Wild Robot" rating={8.3} />
+        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 xl:grid-cols-12 gap-2">
+          {movies.map((movie) => (
+            <MovieCard
+              key={movie.id}
+              id={movie.id}
+              title={movie.title}
+              rating={Math.round(movie.rating * 10) / 10}
+              posterPath={movie.posterPath}
+            />
+          ))}
         </div>
       </div>
 
