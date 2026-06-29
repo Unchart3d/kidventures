@@ -7,25 +7,42 @@ import CategoryChips from "@/components/CategoryChips";
 import EventCard from "@/components/EventCard";
 import PlaceRow from "@/components/PlaceRow";
 import MovieCard from "@/components/MovieCard";
-import { Trees, BookOpen, Waves } from "lucide-react";
+import { Trees, Waves, BookOpen } from "lucide-react";
 import { useSettings } from "@/hooks/useSettings";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePlaces } from "@/hooks/usePlaces";
 
 export default function Home() {
   const { settings, update } = useSettings();
   const router = useRouter();
   const [movies, setMovies] = useState<any[]>([]);
 
+  const { places, loading: placesLoading } = usePlaces({
+    lat: settings.location.lat,
+    lon: settings.location.lon,
+  });
+
   useEffect(() => {
     fetch("/api/movies/featured")
       .then((res) => res.json())
       .then((data: { movies: any[] }) => {
-        console.log("movies data:", data);
         setMovies(data.movies ?? []);
       });
   }, []);
+
+  function getPlaceIcon(type: string) {
+    if (type === "pool") return <Waves size={16} />;
+    if (type === "library") return <BookOpen size={16} />;
+    return <Trees size={16} />;
+  }
+
+  function getPlaceColor(type: string): "green" | "blue" | "pink" | "purple" {
+    if (type === "pool") return "blue";
+    if (type === "library") return "blue";
+    return "green";
+  }
 
   return (
     <div className="flex flex-col min-h-screen w-full pb-16" style={{ background: "var(--bg)" }}>
@@ -66,9 +83,33 @@ export default function Home() {
           <span className="text-xs cursor-pointer" style={{ color: "var(--purple-mid)" }}>See all</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
-          <PlaceRow name="Veteran's Memorial Park" distance="0.4 mi away" color="green" icon={<Trees size={16} />} />
-          <PlaceRow name="Waukee Public Library" distance="1.1 mi away" color="blue" icon={<BookOpen size={16} />} />
-          <PlaceRow name="Timberline Pool" distance="2.3 mi away" color="pink" icon={<Waves size={16} />} />
+          {placesLoading ? (
+            <span className="text-xs" style={{ color: "var(--text-muted)" }}>Loading nearby places...</span>
+          ) : places.length === 0 ? (
+            <span className="text-xs" style={{ color: "var(--text-muted)" }}>No places found nearby.</span>
+          ) : (
+            places.slice(0, 6).map((place) => (
+              <div
+                key={place.id}
+                onClick={() =>
+                  router.push(`/map?placeId=${place.id}&lat=${place.lat}&lon=${place.lon}`)
+                }
+              >
+                <PlaceRow
+                  name={place.name}
+                  distance={
+                    place.distanceMi != null
+                      ? place.distanceMi < 0.1
+                        ? "Nearby"
+                        : `${place.distanceMi.toFixed(1)} mi away`
+                      : ""
+                  }
+                  color={getPlaceColor(place.type)}
+                  icon={getPlaceIcon(place.type)}
+                />
+              </div>
+            ))
+          )}
         </div>
       </div>
 
