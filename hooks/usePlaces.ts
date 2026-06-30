@@ -1,7 +1,29 @@
 "use client";
-
 import { useState, useEffect, useRef } from "react";
-import { fetchNearbyParks, Place } from '../app/api/parks/route';
+
+export type PlaceType =
+    | 'playground'
+    | 'park'
+    | 'pool'
+    | 'library'
+    | 'zoo'
+    | 'aquarium'
+    | 'theme_park'
+    | 'water_park'
+    | 'mini_golf'
+    | 'arcade'
+    | 'toy_store'
+    | 'indoor_play';
+
+export interface Place {
+    id: number;
+    name: string;
+    type: PlaceType;
+    lat: number;
+    lon: number;
+    distanceMi?: number;
+    tags: Record<string, string>;
+}
 
 function roundCoord(val: number, decimals = 2) {
     const factor = 10 ** decimals;
@@ -26,35 +48,27 @@ export function usePlaces({ lat, lon, radiusMi = 10 }: UsePlacesOptions) {
 
     useEffect(() => {
         if (lat == null || lon == null) return;
-
         const key = cacheKey(lat, lon, radiusMi);
         if (key === lastKey.current) return;
         lastKey.current = key;
 
-        // Check localStorage cache first
-        const cached = localStorage.getItem(key);
-        if (cached) {
-            try {
-                const { places: cachedPlaces, timestamp } = JSON.parse(cached);
-                const ageHours = (Date.now() - timestamp) / 1000 / 60 / 60;
-                if (ageHours < 24) {
-                    setPlaces(cachedPlaces);
-                    return; // skip fetch entirely
-                }
-            } catch {
-                // bad cache entry, fall through to fetch
-            }
-        }
+        // Always fetch fresh from the API on mount / coordinate change (i.e. on every page refresh).
+        // We intentionally do NOT read from localStorage before fetching, so stale/empty
+        // results never block a retry.
 
         let cancelled = false;
         setLoading(true);
         setError(null);
 
-        fetchNearbyParks(lat, lon, radiusMi)
-            .then((results) => {
+        fetch(`/api/parks?lat=${lat}&lon=${lon}&radiusMi=${radiusMi}`)
+            .then((res) => res.json())
+            .then((data) => {
                 if (cancelled) return;
-                setPlaces(results);
-                localStorage.setItem(key, JSON.stringify({ places: results, timestamp: Date.now() }));
+                if (data.error) throw new Error(data.error);
+                setPlaces(data.places);
+                // Still write to cache in case it's useful elsewhere later,
+                // but it's no longer consulted before a fetch.
+                localStorage.setItem(key, JSON.stringify({ places: data.places, timestamp: Date.now() }));
             })
             .catch((err) => {
                 if (!cancelled) setError("Could not load nearby places.");

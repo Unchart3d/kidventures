@@ -88,7 +88,7 @@ export default function Settings() {
                             style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
                             <div className="flex justify-between">
                                 <span className="text-sm" style={{ color: "var(--text-muted)" }}>Search Radius</span>
-                                <span className="text-sm" style={{ color: "var(--purple-mid)" }}>{settings.radius} km</span>
+                                <span className="text-sm" style={{ color: "var(--purple-mid)" }}>{settings.radius} mi</span>
                             </div>
                             <input
                                 type="range"

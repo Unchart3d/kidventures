@@ -9,8 +9,9 @@ A Next.js app for parents with young kids who don't have time to search for thin
 - **Framework:** Next.js (App Router), TypeScript
 - **Styling:** Tailwind CSS + CSS custom properties (no component library)
 - **Fonts:** DM Sans (body), DM Serif Display (headings) via `next/font/google`
-- **APIs:** TMDB (movies), Ticketmaster (events, not yet wired), OpenStreetMap/Overpass (places, not yet wired)
+- **APIs:** TMDB (movies, working), Overpass/OpenStreetMap (places, working), Ticketmaster (events, not yet wired), Eventbrite (events, not yet wired)
 - **State/persistence:** `useSettings` hook + `localStorage` (`kidventure-settings`)
+- **Map:** `react-leaflet` + OpenStreetMap tiles (free, no API key)
 
 ---
 
@@ -18,8 +19,10 @@ A Next.js app for parents with young kids who don't have time to search for thin
 ```
 app/
   layout.tsx                  # Root layout, fonts, ThemeProvider
-  globals.css                 # CSS vars for dark/light theme
+  globals.css                 # CSS vars for dark/light theme + @import leaflet/dist/leaflet.css
   page.tsx                    # Home screen
+  map/
+    page.tsx                  # Map page with react-leaflet
   movies/
     page.tsx                  # Full movie listing with pagination
     [id]/
@@ -37,12 +40,17 @@ components/
   EventCard.tsx               # Grid card for events (tag, title, location, date, price)
   LocationModal.tsx           # Modal for picking from preset locations
   LocationPill.tsx            # Header button showing current location
+  MapView.tsx                 # Leaflet map component (client-only, loaded via dynamic import)
   MovieCard.tsx               # Poster + title + star rating, links to /movies/[id]
   PlaceRow.tsx                # Row item for nearby places (icon, name, distance)
   ThemeProvider.tsx           # Applies dark/light class to <html> from localStorage
 
 hooks/
   useSettings.ts              # All app state (location, filters, darkMode, etc.)
+  usePlaces.ts                # Fetches nearby parks/places from Overpass, caches in localStorage (24hr)
+
+services/
+  overpassService.ts          # Overpass API query + haversine distance + Place type definitions
 ```
 
 ---
@@ -97,14 +105,58 @@ type Settings = {
 
 ---
 
+## Places (`usePlaces` + `overpassService`)
+
+### `Place` type
+```ts
+type PlaceType = 'playground' | 'park' | 'pool' | 'library';
+
+interface Place {
+  id: number;
+  name: string;
+  type: PlaceType;
+  lat: number;
+  lon: number;
+  distanceMi?: number;
+  tags: Record<string, string>;
+}
+```
+
+### Overpass query targets
+- `leisure=playground`
+- `leisure=park`
+- `amenity=swimming_pool` (non-private)
+
+### Caching
+Results cached in `localStorage` keyed by rounded coords + radius (e.g. `kidventure-places-41.61--93.99-10`). Cache expires after 24 hours. Instant load on revisit for same location.
+
+### `PlaceRow` color/icon mapping (in `page.tsx`)
+| type | color | icon |
+|------|-------|------|
+| `park` / `playground` | `green` | `<Trees />` |
+| `pool` | `blue` | `<Waves />` |
+| `library` | `blue` | `<BookOpen />` |
+
+Tapping a `PlaceRow` navigates to `/map?placeId=ID&lat=LAT&lon=LON`.
+
+---
+
 ## Pages
 
 ### `/` — Home
 - Header: logo + `LocationPill` (→ `/settings`) + `DatePills`
 - `CategoryChips` below header
 - **Events section:** 2-col grid (mock data for now, Ticketmaster not wired)
-- **Places section:** 1-col list (mock data for now, Overpass not wired)
+- **Places section:** live data from `usePlaces`, fed by `settings.location.lat/lon`. Shows up to 6 results sorted by distance. Tapping navigates to `/map` with selected place params.
 - **Movies section:** responsive grid of `MovieCard`s fetched from `/api/movies/featured`
+
+### `/map` — Map
+- Full-viewport `react-leaflet` map with OSM tiles
+- Loaded via `dynamic(() => import("MapView"), { ssr: false })` to avoid SSR issues
+- All nearby places shown as small markers
+- Selected place (from query params) shown as larger purple-tinted marker, map flies to it on load
+- `InvalidateSize` component inside `MapContainer` forces Leaflet to recalculate dimensions on mount
+- Layout: `100dvh` flex column, map gets `calc(100dvh - 64px)`, BottomNav gets fixed `64px`
 
 ### `/movies` — Movie Listing
 - Paginated, loads 6 TMDB pages at a time (120 movies per "Load More")
@@ -117,11 +169,15 @@ type Settings = {
 - Release date, overview, where to watch (stream/rent/buy via TMDB providers, US only)
 - Similar movies grid
 
-### `/settings` — Not yet built
-- Referenced in nav and `LocationPill` click handler
+### `/settings` — Built
+- **Location section:** `LocationPill`/preset picker via `LocationModal`, GPS toggle (calls `detectLocation()` on enable), search radius slider (1–50, labeled "km" in UI though stored value is used as miles elsewhere — worth reconciling)
+- **Family Profile section:** number of kids stepper (1–8), per-kid age stepper (0–17) dynamically rendered from `kidAges` array, interest toggle chips (Parks, Events, Movies, Libraries, Pools, Museums, Sports)
+- **Appearance section:** dark mode toggle
+- **Content Preferences section:** free events only toggle, indoor only toggle, max ticket price slider (0–200, disabled when free-only is on)
+- All toggles are custom pill switches (no native checkbox/input), all wired directly to `useSettings().update()`
 
-### `/search`, `/map`, `/saved` — Not yet built
-- Referenced in `BottomNav`
+### `/search` — Not yet built
+### `/saved` — Not yet built
 
 ---
 
@@ -156,12 +212,10 @@ Waukee IA, Des Moines IA, Ankeny IA, West Des Moines IA, Urbandale IA
 ---
 
 ## What's Left to Build
-- [ ] `/settings` page (darkMode toggle, radius, kid ages, GPS toggle)
-- [ ] Events wired to Ticketmaster API
-- [ ] Places wired to Overpass/OpenStreetMap API
+- [ ] Events wired to Ticketmaster + Eventbrite APIs
 - [ ] `/search` page
-- [ ] `/map` page
 - [ ] `/saved` page
 - [ ] CategoryChips actually filtering content
 - [ ] DatePills actually filtering events
-- [ ] Location radius filtering for events/places
+- [ ] Location radius filtering for events/places (radius unit mismatch: settings UI shows "km" but other parts of the app treat `radius` as miles — reconcile this)
+- [ ] Place detail page or sheet (tapping a map marker)

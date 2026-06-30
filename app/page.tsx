@@ -22,6 +22,7 @@ export default function Home() {
   const { places, loading: placesLoading } = usePlaces({
     lat: settings.location.lat,
     lon: settings.location.lon,
+    radiusMi: settings.radius,
   });
 
   useEffect(() => {
