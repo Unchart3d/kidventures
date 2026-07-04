@@ -52,20 +52,20 @@ function buildQuery(lat: number, lon: number, radiusMeters: number): string {
     return `
     [out:json][timeout:25];
     (
-      node["leisure"="playground"](${around});
-      node["leisure"="park"](${around});
-      node["amenity"="swimming_pool"]["access"!="private"](${around});
-      node["tourism"="zoo"](${around});
-      node["tourism"="aquarium"](${around});
-      node["tourism"="theme_park"](${around});
-      node["leisure"="water_park"](${around});
-      node["leisure"="miniature_golf"](${around});
-      node["leisure"="amusement_arcade"](${around});
-      node["shop"="toys"](${around});
-      node["leisure"="indoor_play"](${around});
-      node["sport"="trampoline"](${around});
+      nwr["leisure"="playground"](${around});
+      nwr["leisure"="park"](${around});
+      nwr["amenity"="swimming_pool"]["access"!="private"](${around});
+      nwr["tourism"="zoo"](${around});
+      nwr["tourism"="aquarium"](${around});
+      nwr["tourism"="theme_park"](${around});
+      nwr["leisure"="water_park"](${around});
+      nwr["leisure"="miniature_golf"](${around});
+      nwr["leisure"="amusement_arcade"](${around});
+      nwr["shop"="toys"](${around});
+      nwr["leisure"="indoor_play"](${around});
+      nwr["sport"="trampoline"](${around});
     );
-    out;
+    out center;
   `;
 }
 
@@ -81,6 +81,22 @@ function classifyType(tags: Record<string, string>): PlaceType {
     if (tags.shop === 'toys') return 'toy_store';
     if (tags.leisure === 'indoor_play' || tags.sport === 'trampoline') return 'indoor_play';
     return 'park';
+}
+
+function matchesCategory(type: PlaceType, category: string): boolean {
+    switch (category) {
+        case 'Parks':
+            return ['park', 'playground', 'zoo', 'aquarium', 'theme_park'].includes(type);
+        case 'Pools':
+            return ['pool', 'water_park'].includes(type);
+        case 'Libraries':
+            return type === 'library';
+        case 'Events':
+        case 'Movies':
+        case 'All':
+        default:
+            return true;
+    }
 }
 
 function haversineMi(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -101,7 +117,8 @@ async function fetchFromEndpoint(
     endpoint: string,
     body: string,
     lat: number,
-    lon: number
+    lon: number,
+    category: string
 ): Promise<Place[]> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), PER_ENDPOINT_TIMEOUT_MS);
@@ -130,15 +147,26 @@ async function fetchFromEndpoint(
 
         const places: Place[] = data.elements
             .filter((el: any) => el.tags?.name)
-            .map((el: any) => ({
-                id: el.id,
-                name: el.tags.name,
-                type: classifyType(el.tags),
-                lat: el.lat,
-                lon: el.lon,
-                distanceMi: haversineMi(lat, lon, el.lat, el.lon),
-                tags: el.tags,
-            }))
+            .map((el: any) => {
+                const pointLat = el.center?.lat ?? el.lat;
+                const pointLon = el.center?.lon ?? el.lon;
+
+                if (pointLat == null || pointLon == null) {
+                    return null;
+                }
+
+                return {
+                    id: el.id,
+                    name: el.tags.name,
+                    type: classifyType(el.tags),
+                    lat: pointLat,
+                    lon: pointLon,
+                    distanceMi: haversineMi(lat, lon, pointLat, pointLon),
+                    tags: el.tags,
+                } as Place;
+            })
+            .filter(Boolean)
+            .filter((place: Place | null) => place != null && matchesCategory(place.type, category))
             .sort((a: Place, b: Place) => (a.distanceMi ?? 0) - (b.distanceMi ?? 0));
 
         return places;
@@ -159,6 +187,7 @@ export async function GET(req: NextRequest) {
     const lat = Number(searchParams.get("lat"));
     const lon = Number(searchParams.get("lon"));
     const radiusMi = Number(searchParams.get("radiusMi") ?? 10);
+    const category = searchParams.get("category") ?? "All";
 
     if (!lat || !lon) {
         return NextResponse.json({ error: "lat/lon required" }, { status: 400 });
@@ -172,7 +201,7 @@ export async function GET(req: NextRequest) {
         // Promise.any resolves as soon as ANY endpoint succeeds, ignoring the rest.
         // If ALL fail, it throws an AggregateError containing every individual error.
         const places = await Promise.any(
-            OVERPASS_ENDPOINTS.map((endpoint) => fetchFromEndpoint(endpoint, body, lat, lon))
+            OVERPASS_ENDPOINTS.map((endpoint) => fetchFromEndpoint(endpoint, body, lat, lon, category))
         );
         return NextResponse.json({ places });
     } catch (err) {

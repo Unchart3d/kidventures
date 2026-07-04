@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Star } from "lucide-react";
+import { Bookmark, Star } from "lucide-react";
+import { useSavedItems } from "@/hooks/useSavedItems";
 
 type MovieCardProps = {
     id: number;
@@ -10,9 +11,12 @@ type MovieCardProps = {
 };
 
 export default function MovieCard({ id, title, rating, posterPath }: MovieCardProps) {
+    const { isSaved, toggleSaved } = useSavedItems();
+    const saved = isSaved(String(id), "movie");
+
     return (
-        <Link href={`/movies/${id}`} className="w-full cursor-pointer">
-            <div className="w-full aspect-[2/3] rounded-lg overflow-hidden"
+        <div className="w-full cursor-pointer">
+            <div className="relative w-full aspect-[2/3] rounded-lg overflow-hidden"
                 style={{ border: "1px solid var(--border)" }}>
                 {posterPath ? (
                     <Image
@@ -26,14 +30,34 @@ export default function MovieCard({ id, title, rating, posterPath }: MovieCardPr
                 ) : (
                     <div className="w-full h-full" style={{ background: "#2a2760" }} />
                 )}
+                <button
+                    type="button"
+                    onClick={(event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        toggleSaved({
+                            id: String(id),
+                            type: "movie",
+                            title,
+                            subtitle: `${rating} ★`,
+                            href: `/movies/${id}`,
+                        });
+                    }}
+                    className="absolute top-1.5 right-1.5 rounded-lg p-1"
+                    style={{ background: "rgba(255,255,255,0.9)", color: saved ? "var(--purple-mid)" : "var(--text-muted)" }}
+                >
+                    <Bookmark size={12} fill={saved ? "currentColor" : "none"} />
+                </button>
             </div>
-            <div className="text-[10px] font-medium mt-1 leading-tight" style={{ color: "var(--text)" }}>
-                {title}
-            </div>
-            <div className="flex items-center gap-1 mt-0.5">
-                <Star size={10} style={{ color: "#BA7517" }} />
-                <span className="text-[9px]" style={{ color: "var(--text-muted)" }}>{rating}</span>
-            </div>
-        </Link>
+            <Link href={`/movies/${id}`} className="block">
+                <div className="text-[10px] font-medium mt-1 leading-tight" style={{ color: "var(--text)" }}>
+                    {title}
+                </div>
+                <div className="flex items-center gap-1 mt-0.5">
+                    <Star size={10} style={{ color: "#BA7517" }} />
+                    <span className="text-[9px]" style={{ color: "var(--text-muted)" }}>{rating}</span>
+                </div>
+            </Link>
+        </div>
     );
 }
