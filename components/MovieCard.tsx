@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Bookmark, Star } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useSavedItems } from "@/hooks/useSavedItems";
 
 type MovieCardProps = {
@@ -11,11 +11,16 @@ type MovieCardProps = {
 };
 
 export default function MovieCard({ id, title, rating, posterPath }: MovieCardProps) {
+    const router = useRouter();
     const { isSaved, toggleSaved } = useSavedItems();
     const saved = isSaved(String(id), "movie");
 
+    const handleCardClick = () => {
+        router.push(`/movies/${id}`);
+    };
+
     return (
-        <div className="w-full cursor-pointer">
+        <div className="w-full cursor-pointer" onClick={handleCardClick}>
             <div className="relative w-full aspect-[2/3] rounded-lg overflow-hidden"
                 style={{ border: "1px solid var(--border)" }}>
                 {posterPath ? (
@@ -49,7 +54,7 @@ export default function MovieCard({ id, title, rating, posterPath }: MovieCardPr
                     <Bookmark size={12} fill={saved ? "currentColor" : "none"} />
                 </button>
             </div>
-            <Link href={`/movies/${id}`} className="block">
+            <div className="block" onClick={handleCardClick}>
                 <div className="text-[10px] font-medium mt-1 leading-tight" style={{ color: "var(--text)" }}>
                     {title}
                 </div>
@@ -57,7 +62,7 @@ export default function MovieCard({ id, title, rating, posterPath }: MovieCardPr
                     <Star size={10} style={{ color: "#BA7517" }} />
                     <span className="text-[9px]" style={{ color: "var(--text-muted)" }}>{rating}</span>
                 </div>
-            </Link>
+            </div>
         </div>
     );
 }
